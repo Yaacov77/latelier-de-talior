@@ -1,16 +1,18 @@
 "use client";
 
-import Link from "next/link";
+import { useLang } from "@/i18n/LangProvider";
 import { usePanier } from "@/lib/panier";
 import { IconSac } from "./Icons";
+import Lien from "./Lien";
 
 export default function CartLink() {
+  const { t } = useLang();
   const { nombre, pret } = usePanier();
   const n = pret ? nombre : 0;
   return (
-    <Link href="/commande" className="sac" aria-label={n ? `Ma commande, ${n} article${n > 1 ? "s" : ""}` : "Ma commande, vide"}>
+    <Lien href="/commande/" className="sac" aria-label={t.nav.panier(n)}>
       <IconSac />
       {n > 0 && <span className="sac__n" aria-hidden="true">{n}</span>}
-    </Link>
+    </Lien>
   );
 }

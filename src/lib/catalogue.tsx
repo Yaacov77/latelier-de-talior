@@ -6,6 +6,7 @@ import { produits as statiques, type Produit } from "@/data/produits";
 type Ligne = {
   slug: string; nom: string; hebreu: string; sens: string; description: string; pendentif: string; perles: string;
   photo_url: string | null; prix: number; disponible: boolean; ordre: number; instagram: string | null;
+  traductions: Produit["traductions"] | null;
 };
 
 const Ctx = createContext<Produit[]>(statiques);
@@ -37,6 +38,7 @@ export function CatalogueProvider({ children }: { children: React.ReactNode }) {
             prix: r.prix,
             disponible: r.disponible,
             instagram: r.instagram ?? "",
+            traductions: r.traductions ?? undefined,
           })),
         );
       });

@@ -2,6 +2,8 @@
 // Plus tard, ces données viendront de la base (espace de gestion).
 // prix : en shekels. null = "Prix sur demande" tant que le prix n'est pas renseigné.
 
+import { traductionsDepart, type Traductions } from "./traductions";
+
 export type Produit = {
   slug: string;
   nom: string;
@@ -14,6 +16,7 @@ export type Produit = {
   prix: number | null;
   disponible: boolean;
   instagram: string; // publication d'origine
+  traductions?: Traductions; // en / he (facultatif)
 };
 
 export const produits: Produit[] = [
@@ -159,15 +162,28 @@ export const produits: Produit[] = [
   },
 ];
 
+/** Version du produit dans la langue demandée (le français est la langue d'origine). */
+export function localise(p: Produit, lang: string): Produit {
+  if (lang !== "en" && lang !== "he") return p;
+  const t = p.traductions?.[lang] ?? traductionsDepart[p.slug]?.[lang] ?? {};
+  return {
+    ...p,
+    sens: t.sens?.trim() || p.sens,
+    description: t.description?.trim() || p.description,
+    pendentif: t.pendentif?.trim() || p.pendentif,
+    perles: t.perles?.trim() || p.perles,
+  };
+}
+
 export function trouverProduit(slug: string) {
   return produits.find((p) => p.slug === slug);
 }
 
-export function afficherPrix(p: Produit) {
-  return p.prix == null ? "Prix sur demande" : `${p.prix} ₪`;
+export function afficherPrix(p: Produit, surDemande = "Prix sur demande") {
+  return p.prix == null ? surDemande : `${p.prix} ₪`;
 }
 
 /** Modèles du code = pages pré-générées. Les autres (ajoutés depuis le téléphone) passent par /creation/?s=. */
 export function lienProduit(slug: string) {
-  return produits.some((p) => p.slug === slug) ? `/creations/${slug}` : `/creation/?s=${encodeURIComponent(slug)}`;
+  return produits.some((p) => p.slug === slug) ? `/creations/${slug}/` : `/creation/?s=${encodeURIComponent(slug)}`;
 }

@@ -27,21 +27,25 @@ export type Client = {
   remarque: string;
   paiement: "bit" | "especes";
   cadeau: boolean;
+  code: string;
 };
 
 export const villeFinale = (c: Client) => (c.ville === "Autre" ? c.autreVille.trim() : c.ville);
 
-export function messageCommande(lignes: Ligne[], c: Client): string {
+export function messageCommande(lignes: Ligne[], c: Client, pourcent = 0, langue = "fr"): string {
   const st = sousTotal(lignes);
+  const remise = Math.round((st * pourcent) / 100);
   const frais = fraisLivraison(c.ville);
   const out: string[] = ["Bonjour ! Voici ma commande :", ""];
   for (const l of lignes) out.push(`• ${l.qte} × ${l.produit.nom} (${l.produit.hebreu}) — ${(l.produit.prix ?? 0) * l.qte} ₪`);
   out.push("", `Sous-total : ${st} ₪`);
+  if (remise > 0) out.push(`Code promo ${c.code.trim().toUpperCase()} (−${pourcent} %) : −${remise} ₪`);
   out.push(frais == null ? "Livraison : à confirmer" : `Livraison (${c.ville}) : ${frais} ₪`);
-  out.push(frais == null ? `Total : ${st} ₪ + livraison` : `Total : ${st + frais} ₪`);
+  out.push(frais == null ? `Total : ${st - remise} ₪ + livraison` : `Total : ${st - remise + frais} ₪`);
   out.push("", `Paiement : ${c.paiement === "bit" ? "Bit" : "espèces à la remise"}`);
   out.push("", `Nom : ${c.nom.trim()}`, `Téléphone : ${c.telephone.trim()}`, `Ville : ${villeFinale(c)}`, `Adresse : ${c.adresse.trim()}`);
   if (c.cadeau) out.push("C'est un cadeau : oui");
+  if (langue !== "fr") out.push(`Langue du site : ${langue === "he" ? "hébreu" : "anglais"}`);
   if (c.remarque.trim()) out.push(`Remarque : ${c.remarque.trim()}`);
   return out.join("\n");
 }

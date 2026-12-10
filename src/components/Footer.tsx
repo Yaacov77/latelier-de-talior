@@ -1,7 +1,11 @@
+"use client";
+
 import { lienInstagram, site } from "@/config/site";
+import { useLang } from "@/i18n/LangProvider";
 import { IconInstagram } from "./Icons";
 
 export default function Footer() {
+  const { t } = useLang();
   return (
     <footer className="footer">
       <div className="footer__in">
@@ -12,7 +16,7 @@ export default function Footer() {
         <a className="footer__ig" href={lienInstagram} target="_blank" rel="noopener noreferrer">
           <IconInstagram size={18} /> @{site.instagram}
         </a>
-        <p className="footer__petit">{site.livraison}</p>
+        <p className="footer__petit">{t.livraison(t.zones, site.livraisonPrix)}</p>
       </div>
     </footer>
   );

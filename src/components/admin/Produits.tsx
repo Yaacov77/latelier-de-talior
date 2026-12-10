@@ -1,14 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { useAdmin } from "./AdminData";
 import { chemin } from "@/lib/chemin";
 import { supabase } from "@/lib/supabase";
 import type { ProduitDB } from "./types";
 
 const vide = (ordre: number): Omit<ProduitDB, "id"> & { id?: string } => ({
   slug: "", nom: "", hebreu: "", sens: "", description: "", pendentif: "", perles: "",
-  photo_url: null, prix: 100, cout: 0, disponible: true, ordre, instagram: "",
+  photo_url: null, prix: 100, cout: 0, disponible: true, ordre, instagram: "", traductions: {},
 });
 
 const slugify = (s: string) =>
@@ -26,29 +27,21 @@ async function reduire(fichier: File): Promise<Blob> {
 }
 
 export default function Produits() {
-  const [liste, setListe] = useState<ProduitDB[] | null>(null);
+  const { produits: liste, pret, erreur: erreurData, recharger } = useAdmin();
   const [edition, setEdition] = useState<(Omit<ProduitDB, "id"> & { id?: string }) | null>(null);
   const [erreur, setErreur] = useState("");
 
-  const charger = useCallback(async () => {
-    const { data, error } = await supabase!.from("produits").select("*").order("ordre");
-    if (error) setErreur("Impossible de charger les produits.");
-    else setListe(data as ProduitDB[]);
-  }, []);
-  useEffect(() => { void charger(); }, [charger]);
-
   async function basculer(p: ProduitDB) {
-    setListe((l) => l && l.map((x) => (x.id === p.id ? { ...x, disponible: !x.disponible } : x)));
     const { error } = await supabase!.from("produits").update({ disponible: !p.disponible }).eq("id", p.id);
-    if (error) { setErreur("Le changement n'a pas été enregistré."); void charger(); }
+    if (error) setErreur("Le changement n'a pas été enregistré."); else { setErreur(""); await recharger("produits"); }
   }
 
   if (edition) {
     return (
       <Formulaire
         initial={edition}
-        existants={(liste ?? []).map((p) => p.slug)}
-        fermer={(maj) => { setEdition(null); if (maj) void charger(); }}
+        existants={liste.map((p) => p.slug)}
+        fermer={(maj) => { setEdition(null); if (maj) void recharger("produits"); }}
       />
     );
   }
@@ -56,14 +49,14 @@ export default function Produits() {
   return (
     <section>
       <h1 className="ad__titre">Produits</h1>
-      <button type="button" className="btn btn--plein btn--large" onClick={() => setEdition(vide((liste?.length ?? 0) + 1))}>+ Ajouter un collier</button>
-      {erreur && <p className="champ__err" role="alert">{erreur}</p>}
-      {liste === null && !erreur && <p>Chargement…</p>}
-      {liste && liste.length === 0 && (
+      <button type="button" className="btn btn--plein btn--large" onClick={() => setEdition(vide(liste.length + 1))}>+ Ajouter un collier</button>
+      {(erreur || erreurData) && <p className="champ__err" role="alert">{erreur || erreurData}</p>}
+      {!pret && <p>Chargement…</p>}
+      {pret && liste.length === 0 && (
         <p className="ad__vide">Aucun produit en base. Lancez supabase/seed.sql pour reprendre les 10 modèles, ou ajoutez-en un.</p>
       )}
       <ul className="ad__liste">
-        {(liste ?? []).map((p) => (
+        {liste.map((p) => (
           <li key={p.id} className="ad__produit">
             <div className="ad__miniature">
               {p.photo_url && <Image src={chemin(p.photo_url)} alt="" fill sizes="64px" />}
@@ -94,6 +87,9 @@ function Formulaire({ initial, existants, fermer }: {
   const [erreur, setErreur] = useState("");
   const [charge, setCharge] = useState(false);
   const maj = <K extends keyof typeof p>(k: K, v: (typeof p)[K]) => setP((x) => ({ ...x, [k]: v }));
+
+  const majTrad = (l: "en" | "he", k: "sens" | "description" | "pendentif" | "perles", v: string) =>
+    setP((x) => ({ ...x, traductions: { ...(x.traductions ?? {}), [l]: { ...(x.traductions?.[l] ?? {}), [k]: v } } }));
 
   useEffect(() => {
     if (!photo) return setApercu(null);
@@ -126,7 +122,7 @@ function Formulaire({ initial, existants, fermer }: {
       const ligne = {
         slug, nom: p.nom.trim(), hebreu: p.hebreu.trim(), sens: p.sens.trim(), description: p.description.trim(),
         pendentif: p.pendentif.trim(), perles: p.perles.trim(), photo_url, prix: Number(p.prix) || 0, cout: Number(p.cout) || 0,
-        disponible: p.disponible, ordre: p.ordre, instagram: (p.instagram ?? "").trim() || null,
+        disponible: p.disponible, ordre: p.ordre, instagram: (p.instagram ?? "").trim() || null, traductions: p.traductions ?? {},
       };
       const { error } = p.id
         ? await supabase!.from("produits").update(ligne).eq("id", p.id)
@@ -173,6 +169,23 @@ function Formulaire({ initial, existants, fermer }: {
         <Ch id="cout" label="Coût de fabrication (₪)"><input id="ad-cout" type="number" inputMode="numeric" min={0} value={p.cout} onChange={(e) => maj("cout", e.target.value as unknown as number)} /></Ch>
       </div>
       <Ch id="instagram" label="Lien de la publication Instagram (facultatif)"><input id="ad-instagram" type="url" inputMode="url" value={p.instagram ?? ""} onChange={(e) => maj("instagram", e.target.value)} /></Ch>
+      <details className="ad__trad">
+        <summary>Traductions en anglais et en hébreu (facultatif)</summary>
+        <p className="ad__petit">Si vous laissez vide, le site affiche le français. Le nom et le mot hébreu restent les mêmes.</p>
+        {(["en", "he"] as const).map((l) => (
+          <fieldset key={l} className="ad__trad__l">
+            <legend>{l === "en" ? "Anglais" : "Hébreu"}</legend>
+            {(["sens", "description", "pendentif", "perles"] as const).map((k) => (
+              <label key={k} className="champ">
+                <span>{{ sens: "Ce que ça veut dire", description: "Description", pendentif: "Pendentif", perles: "Perles" }[k]}</span>
+                {k === "description"
+                  ? <textarea rows={3} dir={l === "he" ? "rtl" : "ltr"} value={p.traductions?.[l]?.[k] ?? ""} onChange={(e) => majTrad(l, k, e.target.value)} />
+                  : <input dir={l === "he" ? "rtl" : "ltr"} value={p.traductions?.[l]?.[k] ?? ""} onChange={(e) => majTrad(l, k, e.target.value)} />}
+              </label>
+            ))}
+          </fieldset>
+        ))}
+      </details>
       <label className="case"><input type="checkbox" checked={p.disponible} onChange={(e) => maj("disponible", e.target.checked)} /> En vente sur le site</label>
 
       {erreur && <p className="champ__err" role="alert">{erreur}</p>}

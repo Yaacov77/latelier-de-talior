@@ -1,82 +1,75 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import AddToCart from "@/components/AddToCart";
+import Lien from "@/components/Lien";
 import OrderButtons from "@/components/OrderButtons";
 import ProductCard from "@/components/ProductCard";
 import { site } from "@/config/site";
-import { afficherPrix } from "@/data/produits";
+import { afficherPrix, localise } from "@/data/produits";
+import { useLang } from "@/i18n/LangProvider";
 import { useCatalogue } from "@/lib/catalogue";
 import { chemin } from "@/lib/chemin";
 
 export default function FicheProduit({ slug }: { slug: string }) {
+  const { lang, t } = useLang();
   const catalogue = useCatalogue();
-  const p = catalogue.find((x) => x.slug === slug);
+  const brut = catalogue.find((x) => x.slug === slug);
 
-  if (!p) {
+  if (!brut) {
     return (
       <section className="section introuvable">
-        <h1 className="section__titre">Ce collier est introuvable</h1>
-        <p>Il n&rsquo;existe pas ou plus. Les autres créations vous attendent.</p>
-        <Link href="/#creations" className="btn btn--plein">Voir les créations</Link>
+        <h1 className="section__titre">{t.fiche.introuvable}</h1>
+        <p>{t.fiche.introuvableTexte}</p>
+        <Lien href="/#creations" className="btn btn--plein">{t.fiche.voir}</Lien>
       </section>
     );
   }
 
+  const p = localise(brut, lang);
   const autres = catalogue.filter((x) => x.slug !== p.slug).slice(0, 4);
-  const message = `Bonjour ! Je suis intéressée par le collier ${p.nom} (${afficherPrix(p)}). Est-il disponible ?`;
+  const message = t.fiche.msgInteresse(p.nom, afficherPrix(p, t.prix.surDemande));
 
   return (
     <>
       <article className="fiche">
         <div className="fiche__photo">
-          <Image
-            src={chemin(p.photo)}
-            alt={`Collier ${p.nom} : perles ${p.perles.toLowerCase()}, pendentif ${p.pendentif.toLowerCase()}`}
-            fill
-            sizes="(min-width: 900px) 50vw, 100vw"
-            priority
-          />
+          <Image src={chemin(p.photo)} alt={t.fiche.alt(p.nom, p.perles, p.pendentif)} fill sizes="(min-width: 900px) 50vw, 100vw" priority />
         </div>
         <div className="fiche__texte">
-          <Link href="/#creations" className="retour">&larr; Toutes les créations</Link>
+          <Lien href="/#creations" className="retour">{t.fiche.retour}</Lien>
           <p className="fiche__hebreu" lang="he" dir="rtl">{p.hebreu}</p>
           <h1 className="fiche__nom">{p.nom}</h1>
-          <p className="fiche__sens">Ce collier dit : «&nbsp;{p.sens}&nbsp;».</p>
+          <p className="fiche__sens">{t.fiche.dit(p.sens)}</p>
           <p className="fiche__desc">{p.description}</p>
           <dl className="fiche__details">
-            <div><dt>Pendentif</dt><dd>{p.pendentif}</dd></div>
-            <div><dt>Perles</dt><dd>{p.perles}</dd></div>
+            <div><dt>{t.fiche.pendentif}</dt><dd>{p.pendentif}</dd></div>
+            <div><dt>{t.fiche.perles}</dt><dd>{p.perles}</dd></div>
           </dl>
-          <p className="fiche__prix">{afficherPrix(p)}</p>
-          <p className="fiche__promesse">Fait à la demande, rien que pour vous. Paiement par Bit ou en espèces à la remise.</p>
+          <p className="fiche__prix">{afficherPrix(p, t.prix.surDemande)}</p>
+          <p className="fiche__promesse">{t.fiche.promesse}</p>
           {p.disponible ? (
             <>
               <AddToCart slug={p.slug} nom={p.nom} />
-              <p className="fiche__question">Une question avant de commander ?</p>
+              <p className="fiche__question">{t.fiche.question}</p>
               <OrderButtons message={message} secondaire />
             </>
           ) : (
-            <p className="fiche__indispo">Ce modèle n&rsquo;est pas disponible pour le moment. Écrivez-moi, on peut peut-être en créer un autre.</p>
+            <p className="fiche__indispo">{t.fiche.indispo}</p>
           )}
-          <p className="fiche__livraison">
-            Livraison en main propre : {site.livraisonZones}, {site.livraisonPrix} ₪ en plus. Ailleurs, selon la commande.
-          </p>
+          <p className="fiche__livraison">{t.livraisonCourte(t.zones, site.livraisonPrix)}</p>
           {p.instagram && (
             <p className="fiche__ig">
-              <a href={p.instagram} target="_blank" rel="noopener noreferrer">Voir la publication sur Instagram</a>
+              <a href={p.instagram} target="_blank" rel="noopener noreferrer">{t.fiche.instagram}</a>
             </p>
           )}
         </div>
       </article>
 
       <section className="section">
-        <h2 className="section__titre">Autres créations</h2>
+        <h2 className="section__titre">{t.fiche.autres}</h2>
         <div className="grille grille--4">
-          {autres.map((x) => (
-            <ProductCard key={x.slug} produit={x} />
-          ))}
+          {autres.map((x) => <ProductCard key={x.slug} produit={x} />)}
         </div>
       </section>
     </>

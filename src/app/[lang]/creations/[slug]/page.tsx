@@ -1,31 +1,36 @@
 import type { Metadata } from "next";
 import FicheProduit from "@/components/FicheProduit";
-import { produits, trouverProduit } from "@/data/produits";
+import { localise, produits, trouverProduit } from "@/data/produits";
+import { LANGUES } from "@/i18n";
 import { chemin } from "@/lib/chemin";
 
-type Props = { params: Promise<{ slug: string }> };
+type Props = { params: Promise<{ lang: string; slug: string }> };
 
 export function generateStaticParams() {
-  return produits.map((p) => ({ slug: p.slug }));
+  return LANGUES.flatMap((lang) => produits.map((p) => ({ lang, slug: p.slug })));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const p = trouverProduit((await params).slug);
-  if (!p) return {};
+  const { lang, slug } = await params;
+  const brut = trouverProduit(slug);
+  if (!brut) return {};
+  const p = localise(brut, lang);
   return {
     title: `${p.nom} (${p.hebreu}) — ${p.sens}`,
     description: p.description,
     openGraph: { images: [p.photo] },
+    alternates: { languages: Object.fromEntries(LANGUES.map((l) => [l, `/${l}/creations/${slug}/`])) },
   };
 }
 
 export default async function Page({ params }: Props) {
-  const { slug } = await params;
-  const p = trouverProduit(slug);
+  const { lang, slug } = await params;
+  const brut = trouverProduit(slug);
+  const p = brut && localise(brut, lang);
   const jsonLd = p && {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: `Collier ${p.nom}`,
+    name: `${p.nom} (${p.hebreu})`,
     description: p.description,
     image: chemin(p.photo),
     brand: { "@type": "Brand", name: "L'atelier de Talior" },

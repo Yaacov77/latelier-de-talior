@@ -7,9 +7,7 @@ export default function Grille() {
   const produits = useCatalogue();
   return (
     <div className="grille">
-      {produits.map((p, i) => (
-        <ProductCard key={p.slug} produit={p} priority={i < 2} />
-      ))}
+      {produits.map((p, i) => <ProductCard key={p.slug} produit={p} priority={i < 2} />)}
     </div>
   );
 }
