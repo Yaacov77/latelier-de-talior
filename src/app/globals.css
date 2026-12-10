@@ -450,3 +450,54 @@ body { background: radial-gradient(1200px 600px at 85% -10%, #fbf3e4 0%, transpa
   .marque { flex: none; }
   .header__in { justify-content: flex-start; }
 }
+
+/* ---------- Mobile (S25+ ≈ 384 px) : simple, lisible, on voit les colliers tout de suite ---------- */
+.barre { display: none; }
+@media (max-width: 899px) {
+  .barre { position: fixed; z-index: 30; inset-inline: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 20px 0 12px; border-radius: 999px; background: var(--encre); color: var(--lin); text-decoration: none; box-shadow: 0 14px 30px -10px rgba(51, 38, 31, 0.7); font-weight: 500; }
+  .barre__n { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--or); color: var(--encre); font-size: 0.95rem; }
+  .barre__txt { flex: 1; }
+  .barre__prix { font-variant-numeric: tabular-nums; }
+  .footer { padding-bottom: 72px; }
+}
+@media (max-width: 640px) {
+  /* En-tête : une seule ligne, logo à gauche, langue et panier à droite */
+  .header__in { flex-wrap: nowrap; justify-content: space-between; padding: 8px 14px; }
+  .nav { width: auto; gap: 4px; }
+  .nav > a:not(.sac) { display: none; }
+  .marque__logo { width: 40px; height: 40px; }
+  .marque__nom { display: block; font-size: 1.1rem; }
+  .marque__script { font-size: 1.35em; }
+  .langues a { min-width: 40px; min-height: 40px; }
+  .sac { margin-inline-start: 4px; }
+
+  /* Accueil : on promet, on montre le collier, on propose d'acheter */
+  .hero { padding: 20px 16px 32px; gap: 24px; }
+  .hero__titre { font-size: clamp(2.5rem, 11.5vw, 3.2rem); }
+  .hero__sous { font-size: 1.05rem; margin-top: 14px; }
+  .hero__actions { margin-top: 22px; flex-direction: column; }
+  .hero__actions .btn { width: 100%; }
+  .garanties { margin-top: 20px; }
+  .garanties li { font-size: 0.82rem; padding: 5px 12px; }
+  .hero__visuel { width: 100%; aspect-ratio: 5 / 4; }
+  .hero__arc { display: none; }
+  .hero__photo { inset: 0; border-radius: 24px; }
+  .hero__photo img { object-position: 50% 55%; }
+  .lexique { display: none; }
+  .section { padding: 44px 16px; }
+  .section__titre { font-size: 2.2rem; }
+  .section__intro { margin-bottom: 20px; font-size: 1rem; }
+  .grille { gap: 12px 10px; }
+  .carte { padding: 6px; border-radius: 16px; }
+  .carte__hebreu { top: 12px; inset-inline-start: 12px; font-size: 1rem; padding: 1px 10px 3px; }
+  .carte__texte { padding: 10px 6px 6px; }
+  .carte__nom { font-size: 1.25rem; }
+  .carte__sens { font-size: 0.85rem; }
+  .promesse { padding-block: 24px; }
+  .promesse > div { padding: 20px; }
+  .section--sombre { border-radius: 24px; margin-inline: 8px; }
+  .order .btn { width: 100%; }
+  .fiche { padding-inline: 16px; gap: 20px; }
+  .fiche__photo { border-radius: 20px; }
+  .fiche__hebreu { font-size: 2.6rem; }
+}

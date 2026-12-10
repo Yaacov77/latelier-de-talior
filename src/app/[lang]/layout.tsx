@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Frank_Ruhl_Libre, Heebo, Jost, Pinyon_Script } from "next/font/google";
 import { notFound } from "next/navigation";
+import BarreCommande from "@/components/BarreCommande";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { CatalogueProvider } from "@/lib/catalogue";
@@ -54,6 +55,7 @@ export default async function RootLayout({ children, params }: { children: React
               <Header />
               <main id="contenu">{children}</main>
               <Footer />
+              <BarreCommande />
             </PanierProvider>
           </CatalogueProvider>
         </LangProvider>
