@@ -4,14 +4,14 @@ export const site = {
   instagram: "latelierdetalior",
   // Numéro WhatsApp au format international, sans + ni espaces (ex : "972501234567").
   // Laisser vide tant qu'il n'est pas renseigné : les boutons proposeront alors Instagram.
-  whatsapp: "",
+  whatsapp: "972559807300",
   // Livraison : en main propre, commandes regroupées par secteur.
   livraisonZones: "Tel Aviv, Netanya et environs",
   livraisonPrix: 50, // ₪ en plus du prix du collier
   // Villes où le tarif est connu. Toute autre ville : tarif confirmé par Talior.
   villesTarifees: ["Tel Aviv", "Netanya"],
   // Paiement par Bit : numéro Bit de Talior (ex : "0501234567"). Vide = elle l'envoie après la commande.
-  bitNumero: "",
+  bitNumero: "0559807300",
   livraison:
     "Remise en main propre. Je regroupe les commandes par secteur et je passe vous les remettre. Tel Aviv, Netanya et environs : 50 ₪ en plus. Ailleurs, selon la commande : écrivez-moi.",
 };
