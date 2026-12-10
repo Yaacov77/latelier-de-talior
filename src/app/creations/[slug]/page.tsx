@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { chemin } from "@/lib/chemin";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AddToCart from "@/components/AddToCart";
@@ -35,7 +36,7 @@ export default async function Fiche({ params }: Props) {
     "@type": "Product",
     name: `Collier ${p.nom}`,
     description: p.description,
-    image: p.photo,
+    image: chemin(p.photo),
     brand: { "@type": "Brand", name: "L'atelier de Talior" },
     ...(p.prix != null && {
       offers: {
@@ -53,7 +54,7 @@ export default async function Fiche({ params }: Props) {
       <article className="fiche">
         <div className="fiche__photo">
           <Image
-            src={p.photo}
+            src={chemin(p.photo)}
             alt={`Collier ${p.nom} : perles ${p.perles.toLowerCase()}, pendentif ${p.pendentif.toLowerCase()}`}
             fill
             sizes="(min-width: 900px) 50vw, 100vw"

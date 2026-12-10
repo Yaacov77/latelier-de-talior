@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { chemin } from "@/lib/chemin";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { lienInstagramDM, lienWhatsApp, site } from "@/config/site";
@@ -96,7 +97,7 @@ export default function CommandeForm() {
           {lignes.map(({ produit: p, qte }) => (
             <li key={p.slug} className="ligne">
               <Link href={`/creations/${p.slug}`} className="ligne__photo">
-                <Image src={p.photo} alt="" fill sizes="80px" />
+                <Image src={chemin(p.photo)} alt="" fill sizes="80px" />
               </Link>
               <div className="ligne__infos">
                 <Link href={`/creations/${p.slug}`} className="ligne__nom">{p.nom}</Link>

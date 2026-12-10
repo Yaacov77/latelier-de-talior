@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Jost, Pinyon_Script, Frank_Ruhl_Libre } from "next/font/google";
 import Header from "@/components/Header";
+import { chemin } from "@/lib/chemin";
 import Footer from "@/components/Footer";
 import { PanierProvider } from "@/lib/panier";
 import "./globals.css";
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
   title: { default: "L'atelier de Talior — colliers remplis de sens", template: "%s — L'atelier de Talior" },
   description:
     "Colliers et bijoux remplis de sens. Chaque modèle porte un mot en hébreu : Haï, Ahava, Shalom, Mazal… Commande par WhatsApp ou Instagram.",
-  icons: { icon: "/logo.jpg" },
+  icons: { icon: chemin("/logo.jpg") },
 };
 
 export const viewport: Viewport = { themeColor: "#F5EFE6", colorScheme: "light" };

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { chemin } from "@/lib/chemin";
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
 import OrderButtons from "@/components/OrderButtons";
@@ -30,7 +31,7 @@ export default function Accueil() {
           </svg>
           <div className="hero__photo">
             <Image
-              src={shalom.photo}
+              src={chemin(shalom.photo)}
               alt={`Collier ${shalom.nom}, perles de pierres colorées et pendentif Haï argenté`}
               fill
               sizes="(min-width: 900px) 40vw, 80vw"

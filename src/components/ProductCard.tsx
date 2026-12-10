@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { chemin } from "@/lib/chemin";
 import Link from "next/link";
 import { afficherPrix, type Produit } from "@/data/produits";
 
@@ -7,7 +8,7 @@ export default function ProductCard({ produit, priority = false }: { produit: Pr
     <Link href={`/creations/${produit.slug}`} className="carte">
       <span className="carte__photo">
         <Image
-          src={produit.photo}
+          src={chemin(produit.photo)}
           alt={`Collier ${produit.nom} : perles ${produit.perles.toLowerCase()}, pendentif ${produit.pendentif.toLowerCase()}`}
           fill
           sizes="(min-width: 900px) 30vw, 50vw"
