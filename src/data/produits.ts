@@ -166,3 +166,8 @@ export function trouverProduit(slug: string) {
 export function afficherPrix(p: Produit) {
   return p.prix == null ? "Prix sur demande" : `${p.prix} ₪`;
 }
+
+/** Modèles du code = pages pré-générées. Les autres (ajoutés depuis le téléphone) passent par /creation/?s=. */
+export function lienProduit(slug: string) {
+  return produits.some((p) => p.slug === slug) ? `/creations/${slug}` : `/creation/?s=${encodeURIComponent(slug)}`;
+}

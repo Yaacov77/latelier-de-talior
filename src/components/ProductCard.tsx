@@ -1,11 +1,11 @@
 import Image from "next/image";
 import { chemin } from "@/lib/chemin";
 import Link from "next/link";
-import { afficherPrix, type Produit } from "@/data/produits";
+import { afficherPrix, lienProduit, type Produit } from "@/data/produits";
 
 export default function ProductCard({ produit, priority = false }: { produit: Produit; priority?: boolean }) {
   return (
-    <Link href={`/creations/${produit.slug}`} className="carte">
+    <Link href={lienProduit(produit.slug)} className="carte">
       <span className="carte__photo">
         <Image
           src={chemin(produit.photo)}

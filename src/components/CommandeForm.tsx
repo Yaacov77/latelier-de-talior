@@ -11,12 +11,14 @@ import {
   messageCommande,
   sousTotal,
   telephoneValide,
+  villeFinale,
   type Client,
 } from "@/lib/commande";
 import { QTE_MAX, usePanier } from "@/lib/panier";
+import { useCatalogue } from "@/lib/catalogue";
 import { IconInstagram, IconWhatsApp } from "./Icons";
 
-const vide: Client = { nom: "", telephone: "", ville: "", autreVille: "", adresse: "", remarque: "", paiement: "bit" };
+const vide: Client = { nom: "", telephone: "", ville: "", autreVille: "", adresse: "", remarque: "", paiement: "bit", cadeau: false };
 type Erreurs = Partial<Record<keyof Client, string>>;
 
 export default function CommandeForm() {
@@ -27,7 +29,10 @@ export default function CommandeForm() {
   const [copie, setCopie] = useState(false);
   const [termine, setTermine] = useState(false);
 
-  const lignes = useMemo(() => lignesDepuis(items), [items]);
+  const catalogue = useCatalogue();
+  const lignes = useMemo(() => lignesDepuis(items, catalogue), [items, catalogue]);
+  const [idCommande] = useState(() => (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : ""));
+  const [enregistre, setEnregistre] = useState<boolean | null>(null);
   const st = sousTotal(lignes);
   const frais = c.ville ? fraisLivraison(c.ville) : undefined;
   const maj = <K extends keyof Client>(k: K, v: Client[K]) => setC((x) => ({ ...x, [k]: v }));
@@ -69,9 +74,22 @@ export default function CommandeForm() {
     return Object.keys(e).length === 0;
   }
 
+  async function enregistrer() {
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !idCommande) return;
+    const { supabase } = await import("@/lib/supabase");
+    if (!supabase) return;
+    const { error } = await supabase.rpc("passer_commande", {
+      p_id: idCommande,
+      p_client: { nom: c.nom, telephone: c.telephone, ville: villeFinale(c), adresse: c.adresse, remarque: c.remarque, cadeau: c.cadeau, paiement: c.paiement },
+      p_lignes: lignes.map((l) => ({ slug: l.produit.slug, qte: l.qte })),
+    });
+    setEnregistre(!error);
+  }
+
   function envoyer(ev: React.FormEvent) {
     ev.preventDefault();
     if (valider()) {
+      void enregistrer();
       setMessage(messageCommande(lignes, c));
       setTimeout(() => document.getElementById("envoi")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
     }
@@ -91,6 +109,8 @@ export default function CommandeForm() {
   const total = frais == null ? null : st + frais;
 
   return (
+    <>
+    <p className="commande__intro">Chaque collier est fait à la demande : il est préparé après votre commande. Je vous confirme le délai dès réception de votre message. Paiement par Bit ou en espèces à la remise.</p>
     <div className="commande__grille">
       <div>
         <ul className="lignes">
@@ -144,13 +164,16 @@ export default function CommandeForm() {
         <Champ id="adresse" label="Adresse" erreur={erreurs.adresse}>
           <input id="champ-adresse" value={c.adresse} onChange={(e) => maj("adresse", e.target.value)} autoComplete="street-address" required aria-invalid={!!erreurs.adresse} aria-describedby={erreurs.adresse ? "err-adresse" : undefined} />
         </Champ>
+        <label className="case">
+          <input type="checkbox" checked={c.cadeau} onChange={(e) => maj("cadeau", e.target.checked)} /> C&rsquo;est un cadeau
+        </label>
         <Champ id="remarque" label="Remarque (facultatif)">
           <textarea id="champ-remarque" rows={3} value={c.remarque} onChange={(e) => maj("remarque", e.target.value)} />
         </Champ>
 
         <fieldset className="paiement">
           <legend>Paiement</legend>
-          <label><input type="radio" name="paiement" checked={c.paiement === "bit"} onChange={() => maj("paiement", "bit")} /> Bit</label>
+          <label><input type="radio" name="paiement" checked={c.paiement === "bit"} onChange={() => maj("paiement", "bit")} /> Bit, une fois votre commande confirmée</label>
           <label><input type="radio" name="paiement" checked={c.paiement === "especes"} onChange={() => maj("paiement", "especes")} /> Espèces à la remise</label>
         </fieldset>
 
@@ -198,6 +221,7 @@ export default function CommandeForm() {
         )}
       </form>
     </div>
+    </>
   );
 }
 

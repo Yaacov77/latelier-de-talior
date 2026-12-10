@@ -1,9 +1,9 @@
 import Image from "next/image";
 import { chemin } from "@/lib/chemin";
 import Link from "next/link";
-import ProductCard from "@/components/ProductCard";
+import Grille from "@/components/Grille";
 import OrderButtons from "@/components/OrderButtons";
-import { produits, trouverProduit } from "@/data/produits";
+import { trouverProduit } from "@/data/produits";
 import { lienInstagram, site } from "@/config/site";
 
 const ordreLexique = ["sweet-hai", "ahava", "shalom", "mazal", "or", "keshet", "haktiva"];
@@ -15,15 +15,19 @@ export default function Accueil() {
     <>
       <section className="hero">
         <div className="hero__texte">
-          <p className="surtitre">Bijoux remplis de sens</p>
           <h1 className="hero__titre">Chaque collier porte un mot.</h1>
           <p className="hero__sous">
-            Haï, Ahava, Shalom, Mazal&hellip; Chaque modèle de l&rsquo;atelier porte un mot en hébreu et le symbole qui va avec.
+            Choisissez le mot qui vous ressemble, ou celui de la personne que vous aimez. Votre collier est fait à la main, rien que pour vous.
           </p>
           <div className="hero__actions">
-            <Link href="/#creations" className="btn btn--plein">Voir les créations</Link>
-            <Link href="/#commander" className="btn btn--contour">Comment commander</Link>
+            <Link href="/#creations" className="btn btn--plein">Choisir mon collier</Link>
+            <Link href="/#cadeau" className="btn btn--contour">Offrir un collier</Link>
           </div>
+          <ul className="garanties">
+            <li>100 ₪ le collier</li>
+            <li>Fait à la demande</li>
+            <li>Paiement Bit ou espèces</li>
+          </ul>
         </div>
         <div className="hero__visuel">
           <svg className="hero__arc" viewBox="0 0 400 480" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
@@ -56,12 +60,32 @@ export default function Accueil() {
 
       <section className="section" id="creations">
         <h2 className="section__titre">Les créations</h2>
-        <p className="section__intro">Dix colliers, dix mots. Touchez un modèle pour découvrir son sens.</p>
-        <div className="grille">
-          {produits.map((p, i) => (
-            <ProductCard key={p.slug} produit={p} priority={i < 2} />
-          ))}
+        <p className="section__intro">Dix colliers, dix mots, 100 ₪ chacun. Touchez un modèle pour découvrir ce qu&rsquo;il dit.</p>
+        <Grille />
+      </section>
+
+      <section className="section promesse" aria-label="Notre façon de faire">
+        <div>
+          <h2>Fait à la demande.</h2>
+          <p>Rien n&rsquo;attend dans un tiroir. Votre collier est monté après votre commande, avec le pendentif et les perles du modèle choisi.</p>
         </div>
+        <div>
+          <h2>Un mot qui compte.</h2>
+          <p>Haï, Ahava, Shalom, Mazal&hellip; chaque modèle dit quelque chose. Vous portez, ou vous offrez, un sens.</p>
+        </div>
+        <div>
+          <h2>Simple à régler.</h2>
+          <p>Par Bit ou en espèces à la remise. Pas de carte bancaire, pas de compte à créer.</p>
+        </div>
+      </section>
+
+      <section className="section cadeau" id="cadeau">
+        <h2 className="section__titre">Offrir un collier</h2>
+        <p>
+          Le plus beau cadeau est celui qui a un sens. Choisissez le mot de la personne que vous aimez : la vie, l&rsquo;amour, la paix,
+          la chance. Indiquez simplement que c&rsquo;est un cadeau en commandant.
+        </p>
+        <Link href="/#creations" className="btn btn--plein">Choisir un cadeau</Link>
       </section>
 
       <section className="section section--sombre" id="commander">
@@ -75,11 +99,11 @@ export default function Accueil() {
           <li>
             <span className="etapes__n">2</span>
             <h3>Écrivez-moi</h3>
-            <p>Un message sur WhatsApp ou Instagram suffit. Je vous confirme la disponibilité et le prix.</p>
+            <p>Ajoutez-le à votre commande et envoyez-la sur WhatsApp ou Instagram. Je vous confirme le délai, c&rsquo;est tout.</p>
           </li>
           <li>
             <span className="etapes__n">3</span>
-            <h3>Remise en main propre</h3>
+            <h3>Réglez à la remise</h3>
             <p>{site.livraison}</p>
           </li>
         </ol>

@@ -1,9 +1,9 @@
 import { site } from "@/config/site";
-import { produits, type Produit } from "@/data/produits";
+import type { Produit } from "@/data/produits";
 
 export type Ligne = { produit: Produit; qte: number };
 
-export function lignesDepuis(items: { slug: string; qte: number }[]): Ligne[] {
+export function lignesDepuis(items: { slug: string; qte: number }[], produits: Produit[]): Ligne[] {
   return items.flatMap((i) => {
     const produit = produits.find((p) => p.slug === i.slug);
     return produit && produit.disponible ? [{ produit, qte: i.qte }] : [];
@@ -26,6 +26,7 @@ export type Client = {
   adresse: string;
   remarque: string;
   paiement: "bit" | "especes";
+  cadeau: boolean;
 };
 
 export const villeFinale = (c: Client) => (c.ville === "Autre" ? c.autreVille.trim() : c.ville);
@@ -40,6 +41,7 @@ export function messageCommande(lignes: Ligne[], c: Client): string {
   out.push(frais == null ? `Total : ${st} ₪ + livraison` : `Total : ${st + frais} ₪`);
   out.push("", `Paiement : ${c.paiement === "bit" ? "Bit" : "espèces à la remise"}`);
   out.push("", `Nom : ${c.nom.trim()}`, `Téléphone : ${c.telephone.trim()}`, `Ville : ${villeFinale(c)}`, `Adresse : ${c.adresse.trim()}`);
+  if (c.cadeau) out.push("C'est un cadeau : oui");
   if (c.remarque.trim()) out.push(`Remarque : ${c.remarque.trim()}`);
   return out.join("\n");
 }

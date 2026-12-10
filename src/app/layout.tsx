@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import { chemin } from "@/lib/chemin";
 import Footer from "@/components/Footer";
 import { PanierProvider } from "@/lib/panier";
+import { CatalogueProvider } from "@/lib/catalogue";
 import "./globals.css";
 
 const titres = Cormorant_Garamond({
@@ -35,18 +36,25 @@ export const metadata: Metadata = {
   icons: { icon: chemin("/logo.jpg") },
 };
 
-export const viewport: Viewport = { themeColor: "#F5EFE6", colorScheme: "light" };
+export const viewport: Viewport = {
+  themeColor: "#F5EFE6",
+  colorScheme: "light",
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" className={`${titres.variable} ${texte.variable} ${script.variable} ${hebreu.variable}`}>
       <body>
         <a className="skip" href="#contenu">Aller au contenu</a>
-        <PanierProvider>
-          <Header />
-          <main id="contenu">{children}</main>
-          <Footer />
-        </PanierProvider>
+        <CatalogueProvider>
+          <PanierProvider>
+            <Header />
+            <main id="contenu">{children}</main>
+            <Footer />
+          </PanierProvider>
+        </CatalogueProvider>
       </body>
     </html>
   );
