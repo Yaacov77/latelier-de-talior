@@ -27,7 +27,7 @@ Menu **Project Settings** > **API** :
 - En ligne (GitHub) : dépôt > **Settings > Secrets and variables > Actions > Variables** > ajoutez `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Relancez le déploiement (onglet Actions > *Publier le site* > Run workflow).
 
 ## 6. Utiliser sur le téléphone
-Ouvrez `https://yaacov77.github.io/talior/fr/admin/`, connectez-vous, puis « Ajouter à l'écran d'accueil » dans le menu du navigateur.
+Ouvrez `https://yaacov77.github.io/latelier-de-talior/fr/admin/`, connectez-vous, puis « Ajouter à l'écran d'accueil » dans le menu du navigateur.
 
 - **Produits** : ajouter un collier avec une photo prise au téléphone, changer prix et coût, masquer un modèle.
 - **Commandes** : voir les commandes reçues du site, changer le statut (À faire, Prête, Remise, Payée).

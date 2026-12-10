@@ -11,10 +11,10 @@ Boutique en ligne de colliers faits main (un mot hébreu par modèle), en **fran
 
 | Quoi | Adresse |
 |---|---|
-| Site (clientes) | https://yaacov77.github.io/talior/ (redirige vers la langue du téléphone) |
+| Site (clientes) | https://yaacov77.github.io/latelier-de-talior/ (redirige vers la langue du téléphone) |
 | Français / Anglais / Hébreu | `/fr/`, `/en/`, `/he/` |
-| Espace de Talior (privé, connexion) | https://yaacov77.github.io/talior/fr/admin/ |
-| Code | https://github.com/Yaacov77/talior (compte GitHub **Yaacov77**) |
+| Espace de Talior (privé, connexion) | https://yaacov77.github.io/latelier-de-talior/fr/admin/ |
+| Code | https://github.com/Yaacov77/latelier-de-talior (compte GitHub **Yaacov77**) |
 | Base de données | Supabase, projet « atelier-talior », région Tokyo, offre gratuite |
 
 Le seul lien pas très joli est `yaacov77`, qui vient du compte GitHub. Pour un lien propre : acheter un nom de domaine (voir § 8).
@@ -47,7 +47,7 @@ supabase/LISEZ-MOI.md  guide d'installation de Supabase
 
 ## 4. Comptes et séparation
 
-- **GitHub Yaacov77** : Talior (`talior`) et Marya AI (`MaryaAi`, projet distinct, hors Talior).
+- **GitHub Yaacov77** : Talior (`latelier-de-talior`) et Marya AI (`MaryaAi`, projet distinct, hors Talior).
 - **GitHub YaacovQA** : portfolio, CV et reste du travail (`yaacovqa.github.io`, `YaacovQA`, `website`).
 - Ce PC pousse **toujours avec Yaacov77** pour les dossiers Talior et Marya (réglage local par dossier), quel que soit le compte GitHub actif.
 - Supabase : compte lié à l'adresse Gmail principale. L'espace de Talior utilise un compte créé dans Supabase (Authentication → Users). Les inscriptions publiques sont désactivées.
