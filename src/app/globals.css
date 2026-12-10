@@ -233,8 +233,8 @@ button.btn { cursor: pointer; }
 .ad { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; height: 100dvh; background: var(--lin); overscroll-behavior: contain; }
 .ad__haut { display: flex; justify-content: space-between; align-items: center; padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px; border-bottom: 1px solid rgba(169, 130, 63, 0.35); font-family: var(--f-titres); font-size: 1.25rem; }
 .ad__main { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 20px 16px 32px; max-width: 640px; width: 100%; margin: 0 auto; }
-.ad__nav { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(169, 130, 63, 0.35); background: var(--lin-fonce); padding-bottom: env(safe-area-inset-bottom, 0px); }
-.ad__nav button { min-height: 56px; border: 0; background: none; font: 500 0.95rem var(--f-texte); color: var(--encre-2); cursor: pointer; }
+.ad__nav { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid rgba(169, 130, 63, 0.35); background: var(--lin-fonce); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.ad__nav button { min-height: 56px; border: 0; background: none; font: 500 0.85rem var(--f-texte); color: var(--encre-2); cursor: pointer; }
 .ad__nav button[aria-current="page"] { color: var(--encre); box-shadow: inset 0 3px 0 var(--or); font-weight: 600; }
 .ad__centre { margin: auto; padding: 24px; max-width: 420px; width: 100%; display: grid; gap: 16px; }
 .ad__connexion h1, .ad__centre h1 { font-size: 2rem; }
@@ -368,3 +368,5 @@ html[dir="rtl"] .retour { display: inline-block; }
 .code .btn { min-height: 48px; padding: 0 16px; }
 .champ__ok { color: #2f6b3a; font-size: 0.95rem; margin-top: 4px; }
 @media (max-width: 640px) { .nav { gap: 10px; } .langues a { min-width: 36px; } }
+.ad__badge { position: static; display: inline-block; vertical-align: top; margin-inline-start: 4px; }
+.ad__fort dd, .ad__fort dt { font-family: var(--f-texte); font-weight: 600; font-variant-numeric: tabular-nums; }
