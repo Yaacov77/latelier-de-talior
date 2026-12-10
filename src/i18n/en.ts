@@ -47,7 +47,7 @@ export const en: Dict = {
     indispo: "This design is not available right now. Message me, we may be able to make another one.",
     instagram: "See the Instagram post", autres: "More designs",
     introuvable: "This necklace was not found", introuvableTexte: "It does not exist (anymore). The other designs are waiting for you.", voir: "See the designs",
-    alt: (nom, perles, pendentif) => `${nom} necklace: ${perles.toLowerCase()} beads, ${pendentif.toLowerCase()} pendant`,
+    alt: (nom, perles, pendentif) => `${nom} necklace: ${perles.toLowerCase()}, ${pendentif.toLowerCase()}`,
     msgInteresse: (nom, prix) => `Bonjour ! Je suis intéressée par le collier ${nom} (${prix}). Est-il disponible ?`,
   },
   prix: { surDemande: "Price on request" },

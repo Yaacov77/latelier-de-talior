@@ -46,7 +46,7 @@ export const fr = {
     indispo: "Ce modèle n'est pas disponible pour le moment. Écrivez-moi, on peut peut-être en créer un autre.",
     instagram: "Voir la publication sur Instagram", autres: "Autres créations",
     introuvable: "Ce collier est introuvable", introuvableTexte: "Il n'existe pas ou plus. Les autres créations vous attendent.", voir: "Voir les créations",
-    alt: (nom: string, perles: string, pendentif: string) => `Collier ${nom} : perles ${perles.toLowerCase()}, pendentif ${pendentif.toLowerCase()}`,
+    alt: (nom: string, perles: string, pendentif: string) => `Collier ${nom} : ${perles.toLowerCase()}, ${pendentif.toLowerCase()}`,
     msgInteresse: (nom: string, prix: string) => `Bonjour ! Je suis intéressée par le collier ${nom} (${prix}). Est-il disponible ?`,
   },
   prix: { surDemande: "Prix sur demande" },
