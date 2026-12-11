@@ -94,6 +94,18 @@ export default async function Accueil({ params }: Props) {
         <OrderButtons message={a.msgCommanderGeneral} />
       </section>
 
+      <section className="section faq" id="faq">
+        <h2 className="section__titre">{a.faqTitre}</h2>
+        <div className="faq__liste">
+          {a.faq(t.zones, site.livraisonPrix).map(([q, r]) => (
+            <details key={q} className="faq__item">
+              <summary>{q}</summary>
+              <p>{r}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
       <section className="section atelier" id="atelier">
         <h2 className="section__titre">{a.atelierTitre}</h2>
         <p>{a.atelier1}</p>
