@@ -29,7 +29,7 @@ export default function Accueil({ aller }: { aller: (onglet: string, filtre?: st
       {erreur && <p className="champ__err" role="alert">{erreur}</p>}
 
       <div className="ad__taches">
-        {aConfirmer.length > 0 && <Tache n={aConfirmer.length} unite={aConfirmer.length > 1 ? "commandes à confirmer" : "commande à confirmer"} detail="vérifier le stock, puis répondre" fort onClick={() => aller("commandes", "confirmer")} />}
+        {aConfirmer.length > 0 && <Tache n={aConfirmer.length} unite={aConfirmer.length > 1 ? "commandes à confirmer" : "commande à confirmer"} detail="vérifier le stock, puis répondre" fort large onClick={() => aller("commandes", "confirmer")} />}
         <Tache n={colliersAFaire} unite={colliersAFaire > 1 ? "colliers à faire" : "collier à faire"} detail={`${aFaire.length} commande${aFaire.length > 1 ? "s" : ""}`} fort={colliersAFaire > 0} onClick={() => aller("commandes", "afaire")} />
         <Tache n={pretes.length} unite={pretes.length > 1 ? "prêtes à livrer" : "prête à livrer"} detail="voir la tournée" onClick={() => aller("tournees")} />
         <Tache n={aEncaisser} unite="₪ à encaisser" detail={`${pretes.length + remises.length} commande${pretes.length + remises.length > 1 ? "s" : ""}`} onClick={() => aller("commandes", "encaisser")} />
@@ -56,9 +56,9 @@ export default function Accueil({ aller }: { aller: (onglet: string, filtre?: st
   );
 }
 
-function Tache({ n, unite, detail, onClick, fort }: { n: number; unite: string; detail: string; onClick: () => void; fort?: boolean }) {
+function Tache({ n, unite, detail, onClick, fort, large }: { n: number; unite: string; detail: string; onClick: () => void; fort?: boolean; large?: boolean }) {
   return (
-    <button type="button" className={`tache${fort ? " tache--fort" : ""}`} onClick={onClick}>
+    <button type="button" className={`tache${fort ? " tache--fort" : ""}${large ? " tache--large" : ""}`} onClick={onClick}>
       <span className="tache__n">{n}</span>
       <span className="tache__txt"><strong>{unite}</strong><small>{detail}</small></span>
     </button>

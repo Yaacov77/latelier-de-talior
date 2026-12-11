@@ -520,3 +520,24 @@ body { background: radial-gradient(1200px 600px at 85% -10%, #fbf3e4 0%, transpa
 .cc__modif .code { display: flex; gap: 8px; }
 .cc__modif .code input { flex: 1; min-width: 0; }
 .cc__modif .champ small { color: var(--encre-2); }
+
+/* ── Espace de gestion : affinements ── */
+.ad__nav .ad__badge { position: absolute; top: 5px; inset-inline-start: calc(50% + 10px); margin: 0; min-width: 18px; height: 18px; font-size: 0.7rem; line-height: 18px; padding: 0 4px; }
+.ad__nav button { display: grid; place-items: center; }
+.tache--large { grid-column: 1 / -1; grid-template-columns: auto 1fr; align-items: center; column-gap: 16px; padding-block: 16px; }
+.tache--large .tache__n { font-size: 2.6rem; }
+.cc__actions .btn--plein { flex: 1 1 100%; }
+.cc__actions .btn:not(.btn--plein) { flex: 1 1 calc(50% - 4px); }
+.cc__outils { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cc__outils .btn, .cc__outils select { min-height: 48px; }
+.cc__outils select { font-weight: 500; }
+.cc__discret { color: var(--encre-2); font-size: 0.9rem; }
+.cc__avance { border-top: 1px dashed rgba(169, 130, 63, 0.5); padding-top: 4px; }
+.cc__avance summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--encre-2); font-weight: 500; touch-action: manipulation; }
+.cc__avance-contenu { display: grid; gap: 12px; padding-bottom: 4px; }
+
+/* Alignements */
+.etapes li { align-items: start; align-content: start; }
+.etapes li > p { align-self: start; }
+.faq { max-width: none; margin-inline: 0; }
+.faq__liste { max-width: 760px; }

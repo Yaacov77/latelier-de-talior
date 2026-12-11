@@ -89,55 +89,69 @@ export default function CarteCommande({ c, ouverte = false }: { c: CommandeDB; o
 
       {plus && (
         <div className="cc__plus">
-          <dl className="cc__chiffres">
-            <div><dt>Colliers ({nbColliers(c)})</dt><dd>{st} ₪</dd></div>
-            {c.remise > 0 && <div><dt>Remise{c.code_promo ? ` (${c.code_promo})` : ""}</dt><dd>−{c.remise} ₪</dd></div>}
-            <div><dt>Livraison</dt><dd>{livraison == null ? "à confirmer" : `${livraison} ₪`}</dd></div>
-            <div><dt>Coût de fabrication</dt><dd>{coutFabrication(c)} ₪</dd></div>
-            <div className="cc__marge"><dt>Marge sur les colliers</dt><dd>{marge} ₪</dd></div>
-          </dl>
-          {livraison == null && (
-            <label className="champ">
-              <span>Frais de livraison convenus (₪)</span>
-              <input type="number" inputMode="numeric" min={0} defaultValue="" placeholder="ex : 70"
-                onBlur={(e) => { const v = e.target.value; if (v !== "") void maj({ frais_livraison: Number(v), total: st - c.remise + Number(v) }); }} />
-            </label>
-          )}
           {vientDeModifier && (
             <p className="champ__ok" role="status">
               Commande modifiée. <a href={lienMessage("modifiee", c)} target="_blank" rel="noopener noreferrer">Prévenir la cliente sur WhatsApp</a>
             </p>
           )}
+
           {modif ? (
             <ModifierCommande c={c} fermer={() => setModif(false)} apres={setVientDeModifier} />
-          ) : c.statut !== "annulee" && c.statut !== "payee" ? (
-            <button type="button" className="btn btn--contour" onClick={() => { setVientDeModifier(false); setModif(true); }}>Modifier la commande</button>
-          ) : null}
-          <label className="champ">
-            <span>Écrire à la cliente (dans sa langue)</span>
-            <select value="" onChange={(e) => { const m = e.target.value as ModeleMessage; if (m) window.open(lienMessage(m, c), "_blank", "noopener,noreferrer"); }}>
-              <option value="">Choisir un message…</option>
-              {MODELES.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}
-            </select>
-          </label>
-          <label className="champ">
-            <span>Mes notes (privées)</span>
-            <textarea rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={() => notes !== c.notes_internes && maj({ notes_internes: notes })} placeholder="Ex : couleur plus claire, à livrer jeudi…" />
-          </label>
-          <label className="champ">
-            <span>Changer le statut</span>
-            <select value={c.statut} onChange={(e) => maj({ statut: e.target.value as Statut })}>
-              {STATUTS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
-            </select>
-          </label>
-          <label className="champ">
-            <span>Mode de paiement</span>
-            <select value={c.paiement} onChange={(e) => maj({ paiement: e.target.value as "bit" | "especes" })}>
-              <option value="bit">Bit</option>
-              <option value="especes">Espèces</option>
-            </select>
-          </label>
-          <button type="button" className="ad__lien ad__danger" onClick={supprimer}>Supprimer cette commande</button>
+          ) : (
+            <>
+              {c.statut !== "annulee" && c.statut !== "payee" && (
+                <div className="cc__outils">
+                  <button type="button" className="btn btn--contour" onClick={() => { setVientDeModifier(false); setModif(true); }}>Modifier</button>
+                  <select aria-label="Écrire à la cliente dans sa langue" value="" onChange={(e) => { const m = e.target.value as ModeleMessage; if (m) window.open(lienMessage(m, c), "_blank", "noopener,noreferrer"); }}>
+                    <option value="">Écrire…</option>
+                    {MODELES.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}
+                  </select>
+                </div>
+              )}
+
+              <dl className="cc__chiffres">
+                <div><dt>Colliers ({nbColliers(c)})</dt><dd>{st} ₪</dd></div>
+                {c.remise > 0 && <div><dt>Remise{c.code_promo ? ` (${c.code_promo})` : ""}</dt><dd>−{c.remise} ₪</dd></div>}
+                <div><dt>Livraison</dt><dd>{livraison == null ? "à confirmer" : `${livraison} ₪`}</dd></div>
+                <div className="cc__discret"><dt>Coût de fabrication</dt><dd>{coutFabrication(c)} ₪</dd></div>
+                <div className="cc__marge"><dt>Marge sur les colliers</dt><dd>{marge} ₪</dd></div>
+              </dl>
+              {livraison == null && (
+                <label className="champ">
+                  <span>Frais de livraison convenus (₪)</span>
+                  <input type="number" inputMode="numeric" min={0} defaultValue="" placeholder="ex : 70"
+                    onBlur={(e) => { const v = e.target.value; if (v !== "") void maj({ frais_livraison: Number(v), total: st - c.remise + Number(v) }); }} />
+                </label>
+              )}
+              <label className="champ">
+                <span>Mes notes (privées)</span>
+                <textarea rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={() => notes !== c.notes_internes && maj({ notes_internes: notes })} placeholder="Ex : couleur plus claire, à livrer jeudi…" />
+              </label>
+
+              <details className="cc__avance">
+                <summary>Plus d&rsquo;options</summary>
+                <div className="cc__avance-contenu">
+                  <label className="champ">
+                    <span>Changer le statut</span>
+                    <select value={c.statut} onChange={(e) => maj({ statut: e.target.value as Statut })}>
+                      {STATUTS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
+                    </select>
+                  </label>
+                  <label className="champ">
+                    <span>Mode de paiement</span>
+                    <select value={c.paiement} onChange={(e) => maj({ paiement: e.target.value as "bit" | "especes" })}>
+                      <option value="bit">Bit</option>
+                      <option value="especes">Espèces</option>
+                    </select>
+                  </label>
+                  {c.statut !== "annulee" && c.statut !== "payee" && (
+                    <button type="button" className="btn btn--contour" onClick={() => { if (window.confirm(`Annuler la commande de ${c.nom} ? Elle reste dans l'historique.`)) void maj({ statut: "annulee" }); }}>Annuler cette commande</button>
+                  )}
+                  <button type="button" className="ad__lien ad__danger" onClick={supprimer}>Supprimer définitivement</button>
+                </div>
+              </details>
+            </>
+          )}
         </div>
       )}
     </li>
