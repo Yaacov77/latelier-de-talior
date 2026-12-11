@@ -42,7 +42,10 @@ export default function CommandeForm() {
         <p className="fiche__hebreu" lang="he" dir="rtl">תודה</p>
         <h2 className="section__titre">{c18.merci}</h2>
         <p>{c18.merciTexte}</p>
-        <Lien href="/#creations" className="btn btn--plein">{c18.retourCreations}</Lien>
+        <div className="order">
+          <Lien href="/#creations" className="btn btn--plein">{c18.retourCreations}</Lien>
+          <a className="btn btn--contour" href={lienWhatsApp(c18.msgModifier(c.nom.trim())) ?? lienInstagramDM} target="_blank" rel="noopener noreferrer">{c18.modifier}</a>
+        </div>
       </div>
     );
   }

@@ -7,6 +7,7 @@ import { aujourdhuiISO, margeCommande, moisDe, nbColliers, type CommandeDB } fro
 export default function Accueil({ aller }: { aller: (onglet: string, filtre?: string) => void }) {
   const { commandes, matieres, pret, erreur } = useAdmin();
   const actives = commandes.filter((c) => c.statut !== "annulee");
+  const aConfirmer = commandes.filter((c) => c.statut === "a_confirmer");
   const aFaire = commandes.filter((c) => c.statut === "a_faire");
   const pretes = commandes.filter((c) => c.statut === "prete");
   const remises = commandes.filter((c) => c.statut === "remise");
@@ -19,7 +20,7 @@ export default function Accueil({ aller }: { aller: (onglet: string, filtre?: st
   const ca = payeesMois.reduce((t, c) => t + c.total, 0);
   const marge = payeesMois.reduce((t, c) => t + margeCommande(c) + (c.frais_livraison ?? 0), 0);
 
-  const nouvelles: CommandeDB[] = aFaire.slice(0, 3);
+  const nouvelles: CommandeDB[] = [...aConfirmer, ...aFaire].slice(0, 3);
 
   if (!pret) return <p>Chargement…</p>;
   return (
@@ -28,6 +29,7 @@ export default function Accueil({ aller }: { aller: (onglet: string, filtre?: st
       {erreur && <p className="champ__err" role="alert">{erreur}</p>}
 
       <div className="ad__taches">
+        {aConfirmer.length > 0 && <Tache n={aConfirmer.length} unite={aConfirmer.length > 1 ? "commandes à confirmer" : "commande à confirmer"} detail="vérifier le stock, puis répondre" fort onClick={() => aller("commandes", "confirmer")} />}
         <Tache n={colliersAFaire} unite={colliersAFaire > 1 ? "colliers à faire" : "collier à faire"} detail={`${aFaire.length} commande${aFaire.length > 1 ? "s" : ""}`} fort={colliersAFaire > 0} onClick={() => aller("commandes", "afaire")} />
         <Tache n={pretes.length} unite={pretes.length > 1 ? "prêtes à livrer" : "prête à livrer"} detail="voir la tournée" onClick={() => aller("tournees")} />
         <Tache n={aEncaisser} unite="₪ à encaisser" detail={`${pretes.length + remises.length} commande${pretes.length + remises.length > 1 ? "s" : ""}`} onClick={() => aller("commandes", "encaisser")} />
@@ -36,7 +38,7 @@ export default function Accueil({ aller }: { aller: (onglet: string, filtre?: st
 
       {nouvelles.length > 0 && (
         <>
-          <h2 className="ad__sous">Prochaines commandes à faire</h2>
+          <h2 className="ad__sous">Prochaines commandes</h2>
           <ul className="ad__liste">{nouvelles.map((c) => <CarteCommande key={c.id} c={c} />)}</ul>
           {aFaire.length > nouvelles.length && <button type="button" className="ad__lien" onClick={() => aller("commandes", "afaire")}>Voir les {aFaire.length} commandes à faire</button>}
         </>

@@ -27,7 +27,7 @@ export const fr = {
     commanderTitre: "Comment commander",
     etapes: [
       ["Choisissez", "Parcourez les créations et repérez le collier qui vous parle."],
-      ["Écrivez-moi", "Ajoutez-le à votre commande et envoyez-la sur WhatsApp ou Instagram. Je vous confirme le délai, c'est tout."],
+      ["Écrivez-moi", "Ajoutez-le à votre commande et envoyez-la sur WhatsApp ou Instagram. Je vérifie la disponibilité et je vous confirme le délai : jusqu'à une semaine en principe."],
       ["Réglez à la remise", ""],
     ] as [string, string][],
     atelierTitre: "L'atelier",
@@ -37,10 +37,12 @@ export const fr = {
     faqTitre: "Questions fréquentes",
     faq: (zones: string, prix: number) => [
       ["Comment passer commande ?", "Choisissez un collier, ajoutez-le à votre commande, puis envoyez-la sur WhatsApp ou Instagram. Talior vous répond pour confirmer."],
-      ["Combien de temps pour recevoir mon collier ?", "Chaque collier est fait à la demande. Talior vous confirme le délai dès réception de votre message, avant tout paiement."],
+      ["Combien de temps pour recevoir mon collier ?", "Chaque collier est fait à la demande : comptez jusqu'à une semaine en principe. Talior vérifie d'abord la disponibilité des matières, puis vous confirme le délai, avant tout paiement."],
       ["Comment payer ?", "Par Bit ou en espèces, au moment de la remise. Il n'y a pas de paiement en ligne."],
       ["Comment se passe la livraison ?", `En main propre. ${zones} : ${prix} ₪ en plus. Ailleurs, selon la commande : écrivez-moi.`],
       ["Puis-je offrir un collier ?", "Oui, c'est fait pour ça. Choisissez le mot qui ressemble à la personne que vous aimez et précisez dans votre message que c'est un cadeau."],
+      ["Et si un collier n'est pas disponible ?", "Talior vérifie avant de confirmer. Si une matière manque, elle vous le dit et vous propose un autre modèle ou un délai adapté. Rien n'est à payer avant sa confirmation."],
+      ["Puis-je modifier ou annuler ma commande ?", "Oui, tant que le collier n'est pas commencé : écrivez à Talior sur WhatsApp ou Instagram pour changer de modèle, ajouter ou retirer un collier, utiliser un code promo ou annuler."],
       ["J'ai un code promo, où le saisir ?", "Sur la page de votre commande, dans le champ prévu pour le code promo. La remise s'affiche tout de suite."],
     ] as [string, string][],
   },
@@ -65,7 +67,7 @@ export const fr = {
   },
   commande: {
     titre: "Ma commande", metaDesc: "Vérifiez votre commande, indiquez où vous livrer et envoyez-la à Talior.",
-    intro: "Chaque collier est fait à la demande : il est préparé après votre commande. Je vous confirme le délai dès réception de votre message. Paiement par Bit ou en espèces à la remise.",
+    intro: "Chaque collier est fait à la demande : il est préparé après votre commande. Je vérifie d'abord la disponibilité, puis je vous confirme le délai (jusqu'à une semaine en principe). Attendez ma confirmation avant de régler. Paiement par Bit ou en espèces à la remise.",
     vide: "Votre commande est vide pour l'instant.", ajoutez: "← Ajouter d'autres créations", chargement: "Chargement…",
     retirer: "Retirer", moins: (n: string) => `Une de moins : ${n}`, plus: (n: string) => `Une de plus : ${n}`, quantite: (q: number) => `Quantité : ${q}`,
     coordonnees: "Vos coordonnées", nom: "Nom et prénom", tel: "Téléphone", ville: "Ville de livraison", choisir: "Choisir…", autreVille: "Autre ville", votreVille: "Votre ville",
@@ -79,7 +81,7 @@ export const fr = {
     envoyerWa: "Envoyer sur WhatsApp", copier: "1. Copier ma commande", copie: "Message copié ✓", ouvrirIg: "2. Ouvrir Instagram et coller",
     bitAvec: (num: string, total: number | null) => `Paiement par Bit au ${num}${total != null ? ` : ${total} ₪` : ""}, après confirmation de Talior.`,
     bitSans: "Talior vous enverra les coordonnées Bit pour régler après confirmation.",
-    envoyee: "J'ai envoyé ma commande", merci: "Merci !", merciTexte: "Talior a bien reçu votre commande si votre message est parti. Elle vous répond pour confirmer la disponibilité, la livraison et le paiement.", retourCreations: "Retour aux créations",
+    envoyee: "J'ai envoyé ma commande", merci: "Merci !", merciTexte: "Talior a bien reçu votre commande si votre message est parti. Elle vérifie la disponibilité, puis vous répond pour confirmer le délai (jusqu'à une semaine en principe), la livraison et le paiement. Un changement à faire ? Écrivez-lui.", modifier: "Modifier ma commande", msgModifier: (nom: string) => `Bonjour ! Je voudrais modifier ma commande${nom ? ` (${nom})` : ""} : `, retourCreations: "Retour aux créations",
   },
   introuvable: { titre: "Cette page est introuvable", texte: "Le collier que vous cherchez n'existe pas (ou plus). Les autres créations vous attendent." },
 };

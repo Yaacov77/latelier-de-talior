@@ -28,7 +28,7 @@ export const en: Dict = {
     commanderTitre: "How to order",
     etapes: [
       ["Choose", "Browse the designs and find the necklace that speaks to you."],
-      ["Message me", "Add it to your order and send it on WhatsApp or Instagram. I confirm the timing, that's all."],
+      ["Message me", "Add it to your order and send it on WhatsApp or Instagram. I check availability and confirm the timing: up to a week, usually."],
       ["Pay on delivery", ""],
     ],
     atelierTitre: "The atelier",
@@ -38,10 +38,12 @@ export const en: Dict = {
     faqTitre: "Frequently asked questions",
     faq: (zones, prix) => [
       ["How do I place an order?", "Pick a necklace, add it to your order, then send it on WhatsApp or Instagram. Talior replies to confirm."],
-      ["How long until I receive my necklace?", "Every necklace is made to order. Talior confirms the timing as soon as she gets your message, before any payment."],
+      ["How long until I receive my necklace?", "Every necklace is made to order: allow up to a week, usually. Talior first checks that the materials are in stock, then confirms the timing, before any payment."],
       ["How do I pay?", "By Bit or in cash when you receive it. There is no online payment."],
       ["How does delivery work?", `Hand delivery. ${zones}: ${prix} ₪ extra. Elsewhere, depending on the order: message me.`],
       ["Can I give a necklace as a gift?", "Yes, that is what they are for. Choose the word that suits the person you love and mention in your message that it is a gift."],
+      ["What if a necklace is not available?", "Talior checks before confirming. If a material is missing, she tells you and suggests another design or an adjusted timing. Nothing is due before she confirms."],
+      ["Can I change or cancel my order?", "Yes, as long as your necklace has not been started: message Talior on WhatsApp or Instagram to swap a design, add or remove a necklace, use a promo code or cancel."],
       ["I have a promo code, where do I enter it?", "On your order page, in the promo code field. The discount shows right away."],
     ],
   },
@@ -66,7 +68,7 @@ export const en: Dict = {
   },
   commande: {
     titre: "My order", metaDesc: "Check your order, tell us where to deliver and send it to Talior.",
-    intro: "Every necklace is made to order: it is prepared after you order. I confirm the timing as soon as I get your message. Pay by Bit or in cash on delivery.",
+    intro: "Every necklace is made to order: it is prepared after you order. I first check availability, then confirm the timing (up to a week, usually). Please wait for my confirmation before paying. Pay by Bit or in cash on delivery.",
     vide: "Your order is empty for now.", ajoutez: "← Add more designs", chargement: "Loading…",
     retirer: "Remove", moins: (n) => `One less: ${n}`, plus: (n) => `One more: ${n}`, quantite: (q) => `Quantity: ${q}`,
     coordonnees: "Your details", nom: "Full name", tel: "Phone", ville: "Delivery city", choisir: "Choose…", autreVille: "Other city", votreVille: "Your city",
@@ -80,7 +82,7 @@ export const en: Dict = {
     envoyerWa: "Send on WhatsApp", copier: "1. Copy my order", copie: "Message copied ✓", ouvrirIg: "2. Open Instagram and paste",
     bitAvec: (num, total) => `Pay by Bit to ${num}${total != null ? `: ${total} ₪` : ""}, after Talior confirms.`,
     bitSans: "Talior will send you the Bit details to pay after confirmation.",
-    envoyee: "I sent my order", merci: "Thank you!", merciTexte: "If your message went out, Talior has your order. She will reply to confirm availability, delivery and payment.", retourCreations: "Back to the designs",
+    envoyee: "I sent my order", merci: "Thank you!", merciTexte: "If your message went out, Talior has your order. She checks availability, then replies to confirm the timing (up to a week, usually), delivery and payment. Need a change? Message her.", modifier: "Change my order", msgModifier: (nom: string) => `Hello! I would like to change my order${nom ? ` (${nom})` : ""}: `, retourCreations: "Back to the designs",
   },
   introuvable: { titre: "This page was not found", texte: "The necklace you are looking for does not exist (anymore). The other designs are waiting for you." },
 };

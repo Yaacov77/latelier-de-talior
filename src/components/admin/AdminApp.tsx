@@ -64,7 +64,7 @@ function Interieur() {
     if (f) setFiltre(f);
     main.current?.scrollTo({ top: 0 });
   };
-  const aFaire = commandes.filter((c) => c.statut === "a_faire").length;
+  const aFaire = commandes.filter((c) => c.statut === "a_faire" || c.statut === "a_confirmer").length;
   const bas = matieres.filter((m) => m.qte <= m.seuil).length;
   const actif: Onglet = SOUS_PLUS.includes(onglet) ? "plus" : onglet;
   const badge = (id: Onglet) => (id === "commandes" ? aFaire : id === "plus" ? bas : 0);

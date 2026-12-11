@@ -3,12 +3,15 @@
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { useAdmin } from "./AdminData";
+import ModifierCommande from "./ModifierCommande";
+import { lienMessage, MODELES, type ModeleMessage } from "./messages";
 import {
   coutFabrication, dateHeure, lienTel, libelleStatut, margeCommande, nbColliers, sousTotal, SOURCES, STATUTS,
   type CommandeDB, type Statut,
 } from "./types";
 
 const SUIVANT: Partial<Record<Statut, { vers: Statut; label: string }>> = {
+  a_confirmer: { vers: "a_faire", label: "Confirmer la commande" },
   a_faire: { vers: "prete", label: "Marquer prête" },
   prete: { vers: "remise", label: "Marquer remise" },
   remise: { vers: "payee", label: "Marquer payée" },
@@ -20,6 +23,8 @@ export default function CarteCommande({ c, ouverte = false }: { c: CommandeDB; o
   const [notes, setNotes] = useState(c.notes_internes);
   const [erreur, setErreur] = useState("");
   const [occupe, setOccupe] = useState(false);
+  const [modif, setModif] = useState(false);
+  const [vientDeModifier, setVientDeModifier] = useState(false);
 
   async function maj(champs: Partial<CommandeDB>) {
     setOccupe(true);
@@ -61,6 +66,7 @@ export default function CarteCommande({ c, ouverte = false }: { c: CommandeDB; o
         <p>
           <a href={`tel:${c.telephone}`}>{c.telephone}</a>
           {c.cadeau && <span className="badge">Cadeau</span>}
+          {c.modifiee_le && <span className="badge">Modifiée</span>}
           {c.langue !== "fr" && <span className="badge">{c.langue === "he" ? "Hébreu" : "Anglais"}</span>}
         </p>
         {c.remarque && <p className="cc__remarque">« {c.remarque} »</p>}
@@ -97,6 +103,23 @@ export default function CarteCommande({ c, ouverte = false }: { c: CommandeDB; o
                 onBlur={(e) => { const v = e.target.value; if (v !== "") void maj({ frais_livraison: Number(v), total: st - c.remise + Number(v) }); }} />
             </label>
           )}
+          {vientDeModifier && (
+            <p className="champ__ok" role="status">
+              Commande modifiée. <a href={lienMessage("modifiee", c)} target="_blank" rel="noopener noreferrer">Prévenir la cliente sur WhatsApp</a>
+            </p>
+          )}
+          {modif ? (
+            <ModifierCommande c={c} fermer={() => setModif(false)} apres={setVientDeModifier} />
+          ) : c.statut !== "annulee" && c.statut !== "payee" ? (
+            <button type="button" className="btn btn--contour" onClick={() => { setVientDeModifier(false); setModif(true); }}>Modifier la commande</button>
+          ) : null}
+          <label className="champ">
+            <span>Écrire à la cliente (dans sa langue)</span>
+            <select value="" onChange={(e) => { const m = e.target.value as ModeleMessage; if (m) window.open(lienMessage(m, c), "_blank", "noopener,noreferrer"); }}>
+              <option value="">Choisir un message…</option>
+              {MODELES.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}
+            </select>
+          </label>
           <label className="champ">
             <span>Mes notes (privées)</span>
             <textarea rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={() => notes !== c.notes_internes && maj({ notes_internes: notes })} placeholder="Ex : couleur plus claire, à livrer jeudi…" />

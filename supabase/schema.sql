@@ -63,6 +63,12 @@ alter table public.commandes add column if not exists source text not null defau
 alter table public.commandes add column if not exists notes_internes text not null default '';
 alter table public.commandes add column if not exists remise integer not null default 0;         -- en ₪
 alter table public.commandes add column if not exists langue text not null default 'fr';
+alter table public.commandes add column if not exists modifiee_le timestamptz;                   -- date de la dernière modification faite par Talior
+
+-- Statut « à confirmer » : une commande du site attend que Talior vérifie le stock et confirme.
+alter table public.commandes drop constraint if exists commandes_statut_check;
+alter table public.commandes add constraint commandes_statut_check
+  check (statut in ('a_confirmer', 'a_faire', 'prete', 'remise', 'payee', 'annulee'));
 
 create or replace function public.maj_paye_le() returns trigger language plpgsql as $$
 begin
@@ -166,16 +172,16 @@ begin
   if jsonb_typeof(p_lignes) <> 'array' or jsonb_array_length(p_lignes) not between 1 and 20 then raise exception 'commande vide'; end if;
 
   select statut into v_statut from commandes where id = p_id;
-  if found and v_statut <> 'a_faire' then raise exception 'commande deja traitee'; end if;
+  if found and v_statut <> 'a_confirmer' then raise exception 'commande deja traitee'; end if;
 
   if v_code is not null then v_pourcent := public.verifier_code(v_code); if v_pourcent = 0 then v_code := null; end if; end if;
   v_frais := case when v_ville in ('Tel Aviv', 'Netanya') then 50 else null end;
 
-  insert into commandes (id, nom, telephone, ville, adresse, remarque, cadeau, paiement, frais_livraison, total, code_promo, langue)
+  insert into commandes (id, nom, telephone, ville, adresse, remarque, cadeau, paiement, frais_livraison, total, code_promo, langue, statut)
   values (p_id, trim(p_client->>'nom'), trim(p_client->>'telephone'), trim(v_ville), trim(p_client->>'adresse'),
           coalesce(p_client->>'remarque', ''), coalesce((p_client->>'cadeau')::boolean, false),
           case when p_client->>'paiement' = 'especes' then 'especes' else 'bit' end, v_frais, 0, v_code,
-          case when p_client->>'langue' in ('en', 'he') then p_client->>'langue' else 'fr' end)
+          case when p_client->>'langue' in ('en', 'he') then p_client->>'langue' else 'fr' end, 'a_confirmer')
   on conflict (id) do update set
     nom = excluded.nom, telephone = excluded.telephone, ville = excluded.ville, adresse = excluded.adresse,
     remarque = excluded.remarque, cadeau = excluded.cadeau, paiement = excluded.paiement, frais_livraison = excluded.frais_livraison,

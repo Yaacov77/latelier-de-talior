@@ -7,11 +7,12 @@ import NouvelleCommande from "./NouvelleCommande";
 import type { Statut } from "./types";
 
 const FILTRES: { id: string; label: string; statuts: Statut[] }[] = [
+  { id: "confirmer", label: "À confirmer", statuts: ["a_confirmer"] },
   { id: "afaire", label: "À faire", statuts: ["a_faire"] },
   { id: "livrer", label: "À livrer", statuts: ["prete"] },
   { id: "encaisser", label: "À encaisser", statuts: ["remise"] },
   { id: "payees", label: "Payées", statuts: ["payee"] },
-  { id: "toutes", label: "Toutes", statuts: ["a_faire", "prete", "remise", "payee", "annulee"] },
+  { id: "toutes", label: "Toutes", statuts: ["a_confirmer", "a_faire", "prete", "remise", "payee", "annulee"] },
 ];
 
 export default function Commandes({ filtreInitial = "afaire" }: { filtreInitial?: string }) {

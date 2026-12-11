@@ -1,6 +1,7 @@
-export type Statut = "a_faire" | "prete" | "remise" | "payee" | "annulee";
+export type Statut = "a_confirmer" | "a_faire" | "prete" | "remise" | "payee" | "annulee";
 
 export const STATUTS: { id: Statut; label: string }[] = [
+  { id: "a_confirmer", label: "À confirmer" },
   { id: "a_faire", label: "À faire" },
   { id: "prete", label: "Prête" },
   { id: "remise", label: "Remise" },
@@ -21,7 +22,7 @@ export type LigneDB = { id: string; commande_id: string; produit_id: string | nu
 export type CommandeDB = {
   id: string; created_at: string; nom: string; telephone: string; ville: string; adresse: string; remarque: string;
   cadeau: boolean; paiement: "bit" | "especes"; statut: Statut; frais_livraison: number | null; total: number;
-  paye_le: string | null; source: string; notes_internes: string; remise: number; code_promo: string | null; langue: string;
+  paye_le: string | null; modifiee_le: string | null; source: string; notes_internes: string; remise: number; code_promo: string | null; langue: string;
   lignes_commande: LigneDB[];
 };
 

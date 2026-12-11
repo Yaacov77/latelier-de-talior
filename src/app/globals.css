@@ -331,6 +331,7 @@ button.btn { cursor: pointer; }
 .cc__nom { font-size: 1.15rem; display: block; }
 .cc__date { font-size: 0.85rem; color: var(--encre-2); }
 .pastille { flex: none; padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 500; background: #eee; }
+.pastille--a_confirmer { background: #f3c9b8; }
 .pastille--a_faire { background: #f6e3b0; }
 .pastille--prete { background: #d6e6d3; }
 .pastille--remise { background: #e4d9ee; }
@@ -512,3 +513,10 @@ body { background: radial-gradient(1200px 600px at 85% -10%, #fbf3e4 0%, transpa
 .faq__item[open] summary::after { content: "–"; }
 .faq__item p { margin: 0; padding: 0 20px 18px; color: var(--encre-2); max-width: 60ch; }
 .faq__item summary:focus-visible { outline: 2px solid var(--or-fonce); outline-offset: 2px; border-radius: var(--rayon); }
+
+/* Modification de commande (espace de Talior) */
+.cc__modif { display: grid; gap: 12px; padding: 12px; background: var(--lin-fonce, #f1e9dc); border: 1px solid rgba(169, 130, 63, 0.35); border-radius: 12px; }
+.cc__modif .ad__sous { margin: 0; }
+.cc__modif .code { display: flex; gap: 8px; }
+.cc__modif .code input { flex: 1; min-width: 0; }
+.cc__modif .champ small { color: var(--encre-2); }
