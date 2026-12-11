@@ -11,10 +11,10 @@ Boutique en ligne de colliers faits main (un mot hébreu par modèle), en **fran
 
 | Quoi | Adresse |
 |---|---|
-| Site (clientes) | https://yaacov77.github.io/latelier-de-talior/ (redirige vers la langue du téléphone) |
+| Site (clientes) | https://latelier-de-talior.github.io/ (redirige vers la langue du téléphone) |
 | Français / Anglais / Hébreu | `/fr/`, `/en/`, `/he/` |
-| Espace de Talior (privé, connexion) | https://yaacov77.github.io/latelier-de-talior/fr/admin/ |
-| Code | https://github.com/Yaacov77/latelier-de-talior (compte GitHub **Yaacov77**) |
+| Espace de Talior (privé, connexion) | https://latelier-de-talior.github.io/fr/admin/ |
+| Code | https://github.com/latelier-de-talior/latelier-de-talior.github.io (compte GitHub **Yaacov77**) |
 | Base de données | Supabase, projet « atelier-talior », région Tokyo, offre gratuite |
 
 Le seul lien pas très joli est `yaacov77`, qui vient du compte GitHub. Pour un lien propre : acheter un nom de domaine (voir § 8).
