@@ -541,3 +541,41 @@ body { background: radial-gradient(1200px 600px at 85% -10%, #fbf3e4 0%, transpa
 .etapes li > p { align-self: start; }
 .faq { max-width: none; margin-inline: 0; }
 .faq__liste { max-width: 760px; }
+
+/* ── Embellissements boutique ── */
+.hero__titre { background: linear-gradient(180deg, var(--encre) 55%, #5a4130); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.hero::before { content: ""; position: absolute; inset: 0 0 auto; height: 520px; background: radial-gradient(ellipse 60% 80% at 75% 20%, rgba(169, 130, 63, 0.16), transparent 70%); pointer-events: none; z-index: -1; }
+.hero { position: relative; }
+.lexique { border-block: 1px solid rgba(169, 130, 63, 0.25); background: linear-gradient(180deg, rgba(255, 253, 249, 0.6), transparent); }
+.section__titre { position: relative; }
+.section__titre::after { content: ""; display: block; width: 56px; height: 2px; margin-top: 14px; background: linear-gradient(90deg, var(--or), transparent); }
+.promesse > div { position: relative; counter-increment: p; transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease); }
+.promesse { counter-reset: p; }
+.promesse > div::before { content: counter(p, decimal-leading-zero); display: block; font-family: var(--f-titres); font-size: 1.1rem; letter-spacing: 0.12em; color: var(--or-fonce); margin-bottom: 10px; }
+.cadeau { position: relative; max-width: 760px; margin-inline: auto; padding: 40px 28px; text-align: center; justify-items: center; background: linear-gradient(135deg, #faf1dc, #f3e4c4); border: 1px solid rgba(169, 130, 63, 0.4); border-radius: 28px; box-shadow: var(--ombre); overflow: hidden; }
+.cadeau::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 50%; width: 14px; transform: translateX(-50%); background: linear-gradient(90deg, rgba(169, 130, 63, 0.18), rgba(169, 130, 63, 0.32), rgba(169, 130, 63, 0.18)); pointer-events: none; }
+.cadeau > * { position: relative; }
+.cadeau .section__titre::after { margin-inline: auto; }
+.cadeau p { max-width: 46ch; }
+.etapes li { position: relative; }
+@media (min-width: 820px) {
+  .promesse { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .etapes { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .etapes li { grid-template-columns: 1fr; row-gap: 8px; }
+  .etapes__n { grid-row: auto; }
+  .etapes li:not(:last-child)::after { content: ""; position: absolute; top: 22px; inset-inline-start: 60px; inset-inline-end: -16px; height: 1px; background: repeating-linear-gradient(90deg, var(--or) 0 6px, transparent 6px 12px); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .carte:hover { transform: translateY(-4px); box-shadow: var(--ombre); }
+  .carte:hover .carte__photo img { transform: scale(1.04); }
+  .promesse > div:hover { transform: translateY(-3px); box-shadow: var(--ombre); }
+  .faq__item:hover { border-color: rgba(169, 130, 63, 0.5); }
+}
+.faq__item[open] { background: #fffdf9; box-shadow: var(--ombre); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .promesse > div, .cadeau, .etapes li, .faq__item, .carte { animation: apparait linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+    @keyframes apparait { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  }
+}
+.faq { max-width: var(--max); margin-inline: auto; }
